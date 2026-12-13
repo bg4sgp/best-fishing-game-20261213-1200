@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a day on the pier</title>
+<meta name="description" content="A complete little fishing game: three spots, twelve fish, one long day from first light to lantern-light.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f2a83a'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23ffe9b0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <header id="hud-top">
+    <div class="brand">
+      <span class="lantern-dot" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Tide</h1>
+        <p id="day-label">Day 1 · first light</p>
+      </div>
+    </div>
+    <div id="clock-box">
+      <div id="clock">06:00</div>
+      <div id="sun-track"><div id="sun-dot"></div></div>
+      <div id="clock-note">the hut buys until 20:00</div>
+    </div>
+    <div id="purse">
+      <div class="purse-cell"><span class="purse-label">Coins</span><strong id="coins">40</strong></div>
+      <div class="purse-cell"><span class="purse-label">Creel</span><strong id="creel">0 fish · 0c</strong></div>
+      <button id="btn-log" type="button">Log <kbd>L</kbd></button>
+      <button id="btn-shop" type="button">Shop <kbd>B</kbd></button>
+      <button id="btn-mute" type="button" aria-label="Toggle sound">Sound on</button>
+    </div>
+  </header>
+
+  <nav id="spot-tabs" aria-label="Fishing spots"></nav>
+
+  <section id="bait-box" aria-label="Bait">
+    <h2>Bait</h2>
+    <div id="bait-list"></div>
+  </section>
+
+  <div id="prompt" role="status"></div>
+
+  <div id="meter-box" hidden>
+    <div id="meter-label">Cast power</div>
+    <div id="meter-track">
+      <div id="meter-zone"></div>
+      <div id="meter-fill"></div>
+      <div id="meter-needle"></div>
+    </div>
+    <div id="meter-hint"></div>
+  </div>
+
+  <div id="fight-box" hidden>
+    <div id="fight-name">Something is on!</div>
+    <div id="fight-track"><div id="fight-progress"></div></div>
+    <div id="fight-hint">Hold to reel · let go when it surges</div>
+  </div>
+
+  <aside id="panel" hidden>
+    <div id="panel-head">
+      <h2 id="panel-title">Catch log</h2>
+      <button id="panel-close" type="button" aria-label="Close panel">×</button>
+    </div>
+    <div id="panel-body"></div>
+  </aside>
+
+  <div id="catch-card" hidden>
+    <div id="catch-stars"></div>
+    <h2 id="catch-name">Amber Perch</h2>
+    <canvas id="catch-portrait" width="340" height="150"></canvas>
+    <p id="catch-stats"></p>
+    <p id="catch-flavour"></p>
+    <button id="catch-ok" type="button">Into the creel</button>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <section id="splash">
+    <div id="splash-card">
+      <p class="splash-kicker">a day on the pier</p>
+      <h2>Lantern Tide</h2>
+      <p class="splash-lede">Three spots, twelve kinds of fish, one long day.
+        Cast far, hook sharp, and mind the tension — the creel has to be
+        worth something by lantern-light.</p>
+      <ul class="splash-rules">
+        <li><strong>Aim</strong> with the mouse · <strong>hold &amp; release</strong> to cast</li>
+        <li>When the bobber dips and <strong>!</strong> flashes, strike fast</li>
+        <li><strong>Hold</strong> to reel, <strong>let go</strong> on the surge — keep the needle green</li>
+        <li><strong>1 / 2 / 3</strong> change spot · <strong>L</strong> log · <strong>B</strong> shop</li>
+      </ul>
+      <button id="btn-play" type="button">Cast off at dawn</button>
+    </div>
+  </section>
+
+  <section id="day-end" hidden>
+    <div id="day-end-card">
+      <p class="splash-kicker">lantern-light</p>
+      <h2 id="day-end-title">Day 1, weighed in</h2>
+      <div id="day-end-body"></div>
+      <button id="btn-next-day" type="button">Sleep, then dawn again</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
